@@ -1,0 +1,173 @@
+<!--
+  BloomCraft HTML Structure
+  --------------------------
+  This is the main layout of the BloomCraft application.
+  It includes:
+  - A header with title and info button
+  - Sidebar controls for scene configuration and flower editing
+  - A main area displaying the 3D canvas
+  - A modal dialog for app information
+  - Logic for switching between animation and bouquet modes
+-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BloomCraft</title>
+
+  <!-- CSS styles -->
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- Header with app title and info button -->
+  <header>
+    <div id="main-title" class="logo">🌸 BloomCraft - Bloominganimation</div>
+    <button id="infoButton" title="About BloomCraft">
+      <img src="https://cdn.jsdelivr.net/npm/bootstrap-icons/icons/info-circle.svg" alt="Info" />
+    </button>
+  </header>
+
+  <!-- Main application container -->
+  <div id="app">
+
+    <!-- Left Sidebar: Scene Settings ------------------------------------------------------------------------------------------------->
+    <aside id="left-panel">
+      <h2>Scene Settings</h2>
+
+      <div id="background-controls" class="background-controls">
+        <!-- Background color picker -->
+        <label for="bg-color">Background Color</label>
+        <input type="color" id="bg-color" />
+
+        <!-- Custom Upload Button for Background image -->
+        <label for="bg-upload" class="custom-upload-button">Upload Background</label>
+        <input type="file" id="bg-upload" accept="image/*" style="display: none;" />
+      </div>
+
+      <!-- Flower selection dropdown (only shown in bouquet mode) -->
+      <div id="flower-selection" class="hidden">
+        <select id="flower-select">
+          <option value="" disabled selected>💐 Select your flowers</option>
+          <option value="Daffodil">🌾 Daffodil</option>
+          <option value="Daisy">🌼 Daisy</option>
+          <option value="Hyacinth">🪻 Hyacinth</option>
+          <option value="Lavender">🪻 Lavender</option>
+          <option value="Lily">⚜️ Lily</option>
+          <option value="Rose">🌹 Rose</option>
+          <option value="Tulip">🌷 Tulip</option>
+        </select>
+      </div>
+
+      <!-- GIF download button -->
+      <button id="download-gif">🎥 Download GIF</button>
+    </aside>
+
+    <!-- Main Canvas Area ------------------------------------------------------------------------------------------------------------->
+    <main id="scene-wrapper">
+      <div>
+
+        <!-- Mode toggle buttons -->
+        <section id="mode-toggle">
+          <button id="mode-animation" class="mode-btn active">🎥 Bloominganimation</button>
+          <button id="mode-bouquet" class="mode-btn">💐 Make your Bouquet</button>
+        </section>
+
+        <!-- 3D scene container -->
+        <section id="scene-box">
+          <canvas id="three-canvas"></canvas>
+        </section>
+      </div>
+    </main>
+
+    <!-- Right Sidebar: Flower/Animation Controls ------------------------------------------------------------------------------------->
+    <aside id="right-panel">
+      <h2 id="editor-title">Animation Editor</h2>
+      <div id="flower-controls"></div>
+    </aside>
+
+  </div>
+
+  <!-- Info Modal Popup -->
+  <div id="info-modal" class="hidden">
+    <div class="modal-content">
+      <span id="close-modal">&times;</span>
+      <h2>About BloomCraft</h2>
+      <p>
+        BloomCraft is an application developed for studies. It offers users the opportunity to customize a flower animation or create a bouquet. 
+        It is possible to set the background, customize the flowers and then download a GiF of the result. 
+        The idea behind this application is to allow users to send personalized digital flowers to their loved ones and make them happy. 
+        Have fun!
+      </p>
+    </div>
+  </div>
+
+  <!-- External Scripts -->
+  <script src="libs/gif.js"></script>
+  <script type="module" src="main.js"></script>
+
+  <!-- Mode switching logic ----------------------------------------------------------------------------------------------------------->
+  <script>
+    // Select relevant elements
+    const modeAnimationBtn = document.getElementById('mode-animation');
+    const modeBouquetBtn = document.getElementById('mode-bouquet');
+    const mainTitle = document.getElementById('main-title');
+    const editorTitle = document.getElementById('editor-title');
+
+    // Mode switch function
+    function setMode(mode) {
+      const flowerSel = document.getElementById('flower-selection');
+      const ribbonCtrl = document.getElementById('ribbon-controls');
+      const sceneCtrl = document.getElementById('scene-controls');
+
+      if (mode === 'animation') {
+        // Animation mode active
+        mainTitle.textContent = '🌸 BloomCraft - Bloominganimation';
+        editorTitle.textContent = 'Animation Editor';
+        modeAnimationBtn.classList.add('active');
+        modeBouquetBtn.classList.remove('active');
+
+        // Hide bouquet-related controls
+        flowerSel?.classList.add('hidden');
+        ribbonCtrl?.classList.add('hidden');
+        sceneCtrl?.classList.add('hidden');
+
+        // Also hide via display style
+        if (flowerSel) flowerSel.style.display = 'none';
+        if (ribbonCtrl) ribbonCtrl.style.display = 'none';
+        if (sceneCtrl) sceneCtrl.style.display = 'none';
+
+      } else {
+        // Bouquet mode active
+        mainTitle.textContent = '🌸 BloomCraft - Make your own Bouquet';
+        editorTitle.textContent = 'Flower Editor';
+        modeAnimationBtn.classList.remove('active');
+        modeBouquetBtn.classList.add('active');
+
+        // Show bouquet-related controls
+        flowerSel?.classList.remove('hidden');
+        ribbonCtrl?.classList.remove('hidden');
+        sceneCtrl?.classList.remove('hidden');
+
+        // Also show via display style
+        if (flowerSel) flowerSel.style.display = '';
+        if (ribbonCtrl) ribbonCtrl.style.display = '';
+        if (sceneCtrl) sceneCtrl.style.display = '';
+      }
+    }
+
+    // Set event listeners for mode buttons
+    modeAnimationBtn.addEventListener('click', () => setMode('animation'));
+    modeBouquetBtn.addEventListener('click', () => setMode('bouquet'));
+
+    // Default mode: animation
+    setMode('animation');
+  </script>
+
+</body>
+</html>
