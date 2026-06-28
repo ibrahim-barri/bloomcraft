@@ -59,22 +59,5 @@ The BloomCraft project is split into multiple files and folders for better organ
 
 This modular setup makes it easy to add new flowers or update existing ones without touching the core application logic.
 
-
-## Support
-For help or feedback please contact us:
-Johanna Luise König: johanna.koenig@students.hs-mainz.de
-
-## Authors and acknowledgment
-The development team consists of three Master of Science computer science students. The idea and initialization of the project came from Johanna Luise König. The individual members have achieved the following:
-
- - Ibrahim Albarri: Edited animation_scene.js, created texture-folder and animated_Flowers-folder
- - Parnian Rahmani: Edited lily.js, daisy.js, lavender.js
- - Johanna Luise König: Initialized project and structure, created main.js, server.py, index.html, style.css, UI-Folder, z_documents-folder, libs-folder, rose.js, hyacinth.js, daffodil.js, tulip.js, README.md
-
- A big thank you to those involved at Mainz University of Applied Sciences who made this project possible and to ChatGPT, who was a constant supporter.
-
-## License
-MIT
-
 ## Project status
 This project still has a lot of potential, but is currently not being further developed/improved. It counts as completed.
